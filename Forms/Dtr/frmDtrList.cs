@@ -176,7 +176,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 {
                     foreach (EmployeesList i in response.data)
                     {
-                        items.Add(new KeyValuePair<string, string>($"{i.firstName} {i.lastName} ({i.code})", i._id));
+                        items.Add(new KeyValuePair<string, string>($"{i.firstName.ToUpper()} {i.lastName.ToUpper()}", i._id));
                     }
                 }
                 optEmployees.DataSource = items;
@@ -193,6 +193,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 payload.dateTo = dtpTo.Value;
                 payload.employee = optEmployees.SelectedValue.ToString();
                 var response = await dtrService.GetEmployeeDtrs(payload);
+                dgvDtrs.Rows.Clear();
                 if (null != response)
                 {
                     PopulateDgv(response.data);
@@ -216,14 +217,48 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
             }
             foreach (DTR d in dtrs)
             {
-                DateTime dateTimeIn = DateTime.Parse(d.timeIn);
-                DateTime dateTimeOut = DateTime.Parse(d.timeOut);
-                string timeIn = dateTimeIn.ToString("h:mm tt", CultureInfo.InvariantCulture);
-                string timeOut = dateTimeOut.ToString("h:mm tt", CultureInfo.InvariantCulture);
+                string timeIn = string.Empty;
+                string timeOut = string.Empty;
+                if (d.timeIn != null && d.timeIn != string.Empty)
+                {
+                    DateTime dateTimeIn = DateTime.Parse(d?.timeIn);
+                    timeIn = dateTimeIn.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+                }
+                if(d.timeOut != null && d.timeOut != string.Empty)
+                {
+                    DateTime dateTimeOut = DateTime.Parse(d?.timeOut);
+                    timeOut = dateTimeOut.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+                }
+                string startTime = string.Empty;
+                string endTime = string.Empty;
+                if (d?.schedule?.startTime != null && d?.schedule?.startTime != string.Empty)
+                {
+                    DateTime dateStartTime = DateTime.Parse(d.schedule.startTime);
+                    startTime = dateStartTime.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+                }
+                if(d?.schedule?.endTime != null && d?.schedule?.endTime != string.Empty)
+                {
+                    DateTime dateEndTime = DateTime.Parse(d.schedule.endTime);
+                    endTime = dateEndTime.ToString("hh:mm tt", CultureInfo.InvariantCulture);
+                }
+                double hoursRendered = 0.0;
+                if(d.hoursRendered > 0)
+                {
+                    string[] rendered = d.hoursRendered.ToString("0.00").Split('.');
+                    int hr = int.Parse(rendered[0]);
+                    double minRendered = 0.0;
+                    if(int.Parse(rendered[1]) > 0)
+                    {
+                        double min = double.Parse($"0.{rendered[1]}");
+                        double convert = (60.0 / 100.0);
+                        minRendered = min * convert;
+                    }
+                    hoursRendered = hr + minRendered;
+                }
                 dgvDtrs.Rows.Add(
-                    d._id, $"{d.employee.firstName} {d.employee.lastName}",
-                    d.schedule?.subject, timeIn, timeOut, d.hoursRendered.ToString("0.00"),
-                    d.day, DateTime.Parse(d.date).ToString("MM/dd/yyyy")
+                    d._id, $"{startTime}-{endTime}",
+                    d.schedule?.subject, timeIn, timeOut, hoursRendered.ToString("0.00").Replace('.',':'),
+                    d.day, DateTime.Parse(d.date).ToString("MM/dd/yyyy"), d.hoursRendered.ToString("0.00")
                 );
             }
             
@@ -231,7 +266,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
 
         private void printDtr_PrintPage(object sender, System.Drawing.Printing.PrintPageEventArgs e)
         {
-            printService.PrintDtrs(e, dgvDtrs, optEmployees.SelectedValue.ToString(), $"{dtpFrom.Value.ToShortDateString()}-{dtpTo.Value.ToShortDateString()}");
+            printService.PrintDtrs(e, dgvDtrs, optEmployees.Text, $"{dtpFrom.Value.ToShortDateString()}-{dtpTo.Value.ToShortDateString()}");
         }
     }
 }

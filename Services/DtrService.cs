@@ -31,9 +31,9 @@ namespace CSIEmployeeMonitoringSystem.Services
                     return res;
                 }
             }
-            catch(Exception error)
+            catch
             {
-                MessageBox.Show(error.ToString(), "Log", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Server connection terminated. Please restart the computer", "Log", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
         }

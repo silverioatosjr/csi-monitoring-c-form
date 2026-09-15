@@ -130,10 +130,10 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
 
         private void Timer1_Tick(object sender, EventArgs e)
         {
-            this.Invoke(new Action(delegate ()
-            {
-                CheckOnlyConnection();
-            }));
+            //this.Invoke(new Action(delegate ()
+            //{
+            //    CheckOnlyConnection();
+            //}));
         }
 
         private async void GetDtrTemp()
@@ -420,7 +420,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 btnLogTime.Enabled = true;
                 mnuViewLogs.Enabled = true;
                 btnLogTime.Focus();
-                timer1.Enabled = true;
+                timer1.Enabled = false;
                 mnuViewDTR.Enabled = true;
                 btnSchedules.Enabled = true;
                 btnDailyLogs.Enabled = true;
@@ -458,7 +458,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 }
             } else
             {
-                timer1.Enabled = true;
+                timer1.Enabled = false;
                 GetEmployeesWithBiometrics();
                 GetInstructorsWithSchedules();
                 btnLogTime.Enabled = true;

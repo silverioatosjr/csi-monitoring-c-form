@@ -76,30 +76,48 @@ namespace CSIEmployeeMonitoringSystem.Services
             rowHeight += 22;
             DrawBoldString(e, $"Cut-Off: {cutoff}", 0, topMargin + rowHeight, 816, height, sfC);
             rowHeight += 32;
-            DrawBoldString(e, $"EMPLOYEE:     {dgv.Rows[0].Cells[1].Value?.ToString()}", leftMargin, topMargin + rowHeight, 288, height, sfL);
+            DrawBoldString(e, $"EMPLOYEE:     {name}", leftMargin, topMargin + rowHeight, 288, height, sfL);
             rowHeight += 28;
-            DrawBoldString(e, "SUBJECT", leftMargin, topMargin + rowHeight,288, height, sfL);
-            DrawBoldString(e, "TIME IN", leftMargin + 288, topMargin + rowHeight, 96, height, sfL);
-            DrawBoldString(e, "TIME OUT", leftMargin + 384, topMargin + rowHeight, 96, height, sfL);
-            DrawBoldString(e, "RENDERED", leftMargin + 480, topMargin + rowHeight, 96, height, sfL);
-            DrawBoldString(e, "DAY", leftMargin + 576, topMargin + rowHeight, 96, height, sfL);
-            DrawBoldString(e, "DATE", leftMargin + 672, topMargin + rowHeight, 96, height, sfL);
+            DrawBoldString(e, "TIME", leftMargin, topMargin + rowHeight, 120, height, sfL);
+            DrawBoldString(e, "SUBJECT", leftMargin + 120, topMargin + rowHeight,288, height, sfL);
+            DrawBoldString(e, "TIME IN", leftMargin + 408, topMargin + rowHeight, 85, height, sfL);
+            DrawBoldString(e, "TIME OUT", leftMargin + 493, topMargin + rowHeight, 85, height, sfL);
+            DrawBoldString(e, "RNDRD", leftMargin + 578, topMargin + rowHeight, 85, height, sfL);
+            DrawBoldString(e, "DATE", leftMargin + 663, topMargin + rowHeight, 96, height, sfL);
             rowHeight += rowDefaultHeight+7;
             float totalHours = 0;
             foreach (DataGridViewRow row in dgv.Rows)
             {
-                DrawString(e, row.Cells[2].Value?.ToString(), leftMargin, topMargin + rowHeight, 288, height, sfL);
-                DrawString(e, row.Cells[3].Value?.ToString(), leftMargin + 288, topMargin + rowHeight, 96, height, sfL);
-                DrawString(e, row.Cells[4].Value?.ToString(), leftMargin + 384, topMargin + rowHeight, 96, height, sfL);
-                DrawString(e, row.Cells[5].Value?.ToString(), leftMargin + 480, topMargin + rowHeight, 96, height, sfL);
-                DrawString(e, row.Cells[6].Value?.ToString(), leftMargin + 576, topMargin + rowHeight, 96, height, sfL);
-                DrawString(e, row.Cells[7].Value?.ToString(), leftMargin + 672, topMargin + rowHeight, 96, height, sfL);
+                DrawString(e, row.Cells[1].Value?.ToString(), leftMargin, topMargin + rowHeight, 120, height, sfL);
+                DrawString(e, row.Cells[2].Value?.ToString(), leftMargin + 120, topMargin + rowHeight, 288, height, sfL);
+                DrawString(e, row.Cells[3].Value?.ToString(), leftMargin + 408, topMargin + rowHeight, 85, height, sfL);
+                DrawString(e, row.Cells[4].Value?.ToString(), leftMargin + 493, topMargin + rowHeight, 85, height, sfL);
+                DrawString(e, row.Cells[5].Value?.ToString(), leftMargin + 578, topMargin + rowHeight, 85, height, sfL);
+                DrawString(e, row.Cells[7].Value?.ToString(), leftMargin + 663, topMargin + rowHeight, 96, height, sfL);
                 rowHeight += rowDefaultHeight;
-                totalHours += float.Parse(row.Cells[5].Value.ToString());
+                totalHours += float.Parse(row.Cells[8].Value.ToString());
             }
             
             rowHeight += rowDefaultHeight;
-            DrawBoldString(e, $"TOTAL HOURS: {totalHours.ToString("0.00")}", leftMargin, topMargin + rowHeight, 288, height, sfL);
+
+            double hoursRendered = 0.0;
+            if (totalHours > 0)
+            {
+                string[] rendered = totalHours.ToString("0.00").Split('.');
+                int hr = int.Parse(rendered[0]);
+                double minRendered = 0.0;
+                if (int.Parse(rendered[1]) > 0)
+                {
+                    double min = double.Parse($"0.{rendered[1]}");
+                    double convert = (60.0 / 100.0);
+                    minRendered = min * convert;
+                }
+                hoursRendered = hr + minRendered;
+            }
+
+            DrawBoldString(e, $"TOTAL HOURS: {hoursRendered.ToString("0.00").Replace(".", ":")}", leftMargin, topMargin + rowHeight, 288, height, sfL);
+            rowHeight += rowDefaultHeight;
+            //DrawBoldString(e, $"DECIMAL VALUE: {totalHours.ToString("0.00")}", leftMargin, topMargin + rowHeight, 288, height, sfL);
         }
 
         public void PrintPayroll(PrintPageEventArgs e, PayrollData payroll)
