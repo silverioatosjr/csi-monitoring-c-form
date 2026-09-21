@@ -86,6 +86,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
                 try
                 {
                     Cursor = Cursors.WaitCursor;
+                    label1.Visible = true;
                     string selectedFilePath = openFileDialog.FileName;
                     book = WorkBook.Load(selectedFilePath);
                     lblFilename.Text = selectedFilePath;
@@ -95,7 +96,6 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
                         var errors  = scheduleService.ExcelValidator(sheet);
                         if(errors != string.Empty)
                         {
-                            MessageBox.Show(errors, "Error File Content", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             btnUpload.Enabled = false;
                             selectedFilePath = string.Empty;
                             lblFilename.Text = string.Empty;
@@ -108,6 +108,10 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
                     {
                         MessageBox.Show("Click the Upload File button to upload schedules.", "Subjects Schedule", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         btnUpload.Enabled = true;
+                    } else
+                    {
+                        MessageBox.Show("Some fields are empty or invalid format", "Subject Schedule", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        btnUpload.Enabled = false;
                     }
 
                     Cursor = Cursors.Arrow;
@@ -115,10 +119,10 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
                 }catch (Exception err)
                 {
                     MessageBox.Show(err.Message, "Error Reading Excel File", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    btnUpload.Enabled = false;
                 }
 
-
-                btnUpload.Enabled = true;
+                label1.Visible = false;
             }
         }
 
@@ -133,6 +137,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             btnUpload.Enabled = false;
             lblFilename.Text = string.Empty;
             book = null;
+            label1.Visible = false;
             scheduleService = new ScheduleService(Program.xApiKey, Program.serverUrl);
         }
     }

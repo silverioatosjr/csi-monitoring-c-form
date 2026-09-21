@@ -37,7 +37,13 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             btnSearch.Click += BtnSearch_Click;
             btnReset.Click += BtnReset_Click;
             btnPrint.Click += BtnPrint_Click;
+            optInstructor.SelectedIndexChanged += OptInstructor_SelectedIndexChanged;
 
+        }
+
+        private void OptInstructor_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            btnDeleteSchedules.Enabled = false;
         }
 
         private void BtnPrint_Click(object sender, EventArgs e)
@@ -126,10 +132,15 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
 
         private void BtnReset_Click(object sender, EventArgs e)
         {
-            if(optInstructor.SelectedIndex != 0)
+            //if(optInstructor.SelectedIndex != 0)
+            //{
+            //    optInstructor.SelectedIndex = 0;
+            //    GetSchedules();
+            //}
+            dgvSubjectSchedules.Rows.Clear();
+            if(optInstructor.SelectedIndex > 0)
             {
-                optInstructor.SelectedIndex = 0;
-                GetSchedules();
+                GetFilteredInstructors();
             }
         }
 
@@ -211,12 +222,14 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
 
         private async void DeleteSchedules()
         {
-            var data = await scheduleService.DeleteSchedules();
-            if(null != data)
+            string instructorId = optInstructor.SelectedValue.ToString();
+            var data = await scheduleService.DeleteSchedulesByInstructor(instructorId);
+            if (null != data)
             {
                 MessageBox.Show("All schedules has been deleted", "Delete Schedule", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                GetSchedules();
-            } else
+                GetFilteredInstructors();
+            }
+            else
             {
                 MessageBox.Show("Unable to delete schedules", "Delete Schedule", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

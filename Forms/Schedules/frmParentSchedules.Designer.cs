@@ -110,7 +110,7 @@
             this.btnDeleteSchedule.BackColor = System.Drawing.Color.IndianRed;
             this.btnDeleteSchedule.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteSchedule.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnDeleteSchedule.Location = new System.Drawing.Point(650, 36);
+            this.btnDeleteSchedule.Location = new System.Drawing.Point(605, 36);
             this.btnDeleteSchedule.Margin = new System.Windows.Forms.Padding(4);
             this.btnDeleteSchedule.Name = "btnDeleteSchedule";
             this.btnDeleteSchedule.Size = new System.Drawing.Size(127, 42);
@@ -149,12 +149,12 @@
             this.btnDeleteSchedules.BackColor = System.Drawing.Color.Firebrick;
             this.btnDeleteSchedules.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDeleteSchedules.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnDeleteSchedules.Location = new System.Drawing.Point(794, 36);
+            this.btnDeleteSchedules.Location = new System.Drawing.Point(740, 36);
             this.btnDeleteSchedules.Margin = new System.Windows.Forms.Padding(4);
             this.btnDeleteSchedules.Name = "btnDeleteSchedules";
-            this.btnDeleteSchedules.Size = new System.Drawing.Size(127, 42);
+            this.btnDeleteSchedules.Size = new System.Drawing.Size(181, 42);
             this.btnDeleteSchedules.TabIndex = 7;
-            this.btnDeleteSchedules.Text = "Delete All Schedules";
+            this.btnDeleteSchedules.Text = "Delete Selected Instructor Schedules";
             this.btnDeleteSchedules.UseVisualStyleBackColor = false;
             // 
             // btnUploadXLSFile

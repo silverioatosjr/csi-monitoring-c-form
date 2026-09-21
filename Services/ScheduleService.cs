@@ -252,13 +252,13 @@ namespace CSIEmployeeMonitoringSystem.Services
                     {
                         if (cell.Value.ToString() == string.Empty)
                         {
-                            errors = errors + $"Error on row {rowCounter} - Subject: {cell.Value.ToString()}\n";
+                            errors = errors + $"{sheet.Name}: Error on row {rowCounter} - Subject: {cell.Value.ToString()}\n";
                         }
                     } else if (counter == 1)
                     {
                         if (cell.Value.ToString() == string.Empty)
                         {
-                            errors = errors + $"Error on row {rowCounter} - Day: {cell.Value.ToString()}\n";
+                            errors = errors + $"{sheet.Name}: Error on row {rowCounter} - Day: {cell.Value.ToString()}\n";
                         }
                     }
                     else if (counter == 2)
@@ -267,7 +267,7 @@ namespace CSIEmployeeMonitoringSystem.Services
                         { 
                             if (!IsValidTime(cell.Value.ToString()))
                             {
-                                errors = errors + $"Error on row {rowCounter} - Start Time: {cell.Value.ToString()}\n";
+                                errors = errors + $"{sheet.Name}: Error on row {rowCounter} - Start Time: {cell.Value.ToString()}\n";
                             }
                         }
                         else
@@ -280,7 +280,7 @@ namespace CSIEmployeeMonitoringSystem.Services
                         {
                             if (!IsValidTime(cell.Value.ToString()))
                             {
-                                errors = errors + $"Error on row {rowCounter} - End Time: {cell.Value.ToString()}\n";
+                                errors = errors + $"{sheet.Name}: Error on row {rowCounter} - End Time: {cell.Value.ToString()}\n";
                             }
                         } else
                         {
@@ -290,20 +290,22 @@ namespace CSIEmployeeMonitoringSystem.Services
                     {
                         if (cell.Value.ToString() == string.Empty)
                         {
-                            errors = errors + $"Error on row {rowCounter} - Room: {cell.Value.ToString()}\n";
+                            errors = errors + $"{sheet.Name}: Error on row {rowCounter} - Room: {cell.Value.ToString()}\n";
                         }
                     } else if(counter == 5)
                     {
                         if(isOpenSchedule && cell.Value.ToString() == string.Empty)
                         {
-                            errors = errors + $"Error on row {rowCounter} - Hour: Hour is required for open schedule\n";
+                            errors = errors + $"{sheet.Name}: Error on row {rowCounter} - Hour: Hour is required for open schedule\n";
                         }
                     }
-                    
                     counter++;
                 }
                 rowCounter++;
-
+                if(errors != string.Empty)
+                {
+                    break;
+                }
             }
             return errors;
         }
