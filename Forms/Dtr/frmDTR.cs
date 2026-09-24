@@ -330,7 +330,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 
             } else
             {
-                MessageBox.Show(response.ToString());
+                MessageBox.Show(response?.ToString());
             }
         }
         private void frmDTR_Load(object sender, EventArgs e)

@@ -116,6 +116,7 @@
             this.Name = "frmBiometricUpdateCapturer";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Biometrics";
+            this.TopMost = true;
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmBiometricUpdateCapturer_FormClosed);
             this.Load += new System.EventHandler(this.frmBiometricUpdateCapturer_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pbFingerprint1)).EndInit();

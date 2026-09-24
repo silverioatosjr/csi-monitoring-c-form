@@ -387,6 +387,7 @@
             this.Name = "frmDTR";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CSI DTR SYSTEM";
+            this.TopMost = true;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmDTR_Load);
             this.statusStrip1.ResumeLayout(false);

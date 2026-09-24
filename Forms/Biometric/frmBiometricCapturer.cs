@@ -100,7 +100,9 @@ namespace CSIEmployeeMonitoringSystem.Forms.Biometric
                          SendMessage(Actions.SendBitmap, CreateBitmap(fiv.RawImage, fiv.Width, fiv.Height));
                      }
                      SendMessage(Actions.SendMessage, "Fingerprint1 was captured.");
-                     MessageBox.Show("Place your next finger", "Biometrics", MessageBoxButtons.OK);
+                     MessageBox.Show("Place your next finger", "Biometrics", MessageBoxButtons.OK, MessageBoxIcon.Information,
+        MessageBoxDefaultButton.Button1,
+        MessageBoxOptions.ServiceNotification | MessageBoxOptions.DefaultDesktopOnly);
              
                 } else if (count == 2)
                 {
@@ -110,7 +112,9 @@ namespace CSIEmployeeMonitoringSystem.Forms.Biometric
                             SendMessage(Actions.SendBitmap, CreateBitmap(fiv.RawImage, fiv.Width, fiv.Height));
                         }
                         SendMessage(Actions.SendMessage, "Fingerprint2 was captured.");
-                        MessageBox.Show("Fingerprints samples are successfully created", "Biometrics", MessageBoxButtons.OK);
+                        MessageBox.Show("Fingerprints samples are successfully created", "Biometrics", MessageBoxButtons.OK, MessageBoxIcon.Information,
+        MessageBoxDefaultButton.Button1,
+        MessageBoxOptions.ServiceNotification | MessageBoxOptions.DefaultDesktopOnly);
                         this.Invoke(new Action(delegate ()
                         {
                             this.DialogResult = DialogResult.OK;
