@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using CSIEmployeeMonitoringSystem.Forms.Dtr;
+using DotNetEnv;
 
 namespace CSIEmployeeMonitoringSystem
 {
@@ -19,12 +20,21 @@ namespace CSIEmployeeMonitoringSystem
         [STAThread]
         static void Main()
         {
-            xApiKey = "x2TUlfsc09tGoetyBo4p8HT3zi";//Environment.GetEnvironmentVariable("X_API_KEY");
-            serverUrl = "http://localhost:3004/api";//"http://localhost:3004/api";//"http://172.104.170.34:3010/api";
-            building = "Main";
+            Env.Load();
+            xApiKey = Environment.GetEnvironmentVariable("X_API_KEY");
+            serverUrl = Environment.GetEnvironmentVariable("SERVER_URL");
+            building = Environment.GetEnvironmentVariable("BUILDING");
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmDTR()); //frmMain() frmDTR()
+            Form loadForm;
+            if(Environment.GetEnvironmentVariable("IS_ADMIN")=="false")
+            {
+                loadForm = new frmDTR();
+            } else
+            {
+                loadForm = new frmMain();
+            }
+            Application.Run(loadForm);
         }
     }
 }

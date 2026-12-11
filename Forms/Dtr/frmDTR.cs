@@ -61,6 +61,12 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
             btnRefresh.Click += BtnRefresh_Click;
             btnSchedules.Click += BtnSchedules_Click;
             timer3.Tick += Timer3_Tick;
+            mnuConnect.Click += MnuConnect_Click;
+        }
+
+        private void MnuConnect_Click(object sender, EventArgs e)
+        {
+            CheckApiConnection();
         }
 
         private void Timer3_Tick(object sender, EventArgs e)
@@ -454,7 +460,8 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                     timer3.Enabled = false;
                     btnLogTime.Enabled = false;
                     viewDTRsToolStripMenuItem.Enabled = false;
-                    CheckApiConnection();
+                    mnuConnect.Enabled = true;
+                    //CheckApiConnection();
                 }
             } else
             {
@@ -472,6 +479,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Dtr
                 timer2.Enabled = true;
                 timer3.Enabled = true;
                 viewDTRsToolStripMenuItem.Enabled = true;
+                mnuConnect.Enabled = false;
             }
             Cursor = Cursors.Arrow;
         }

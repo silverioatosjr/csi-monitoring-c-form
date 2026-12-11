@@ -34,7 +34,7 @@ namespace CSIEmployeeMonitoringSystem.Services
             }
             catch(Exception e)
             {
-                MessageBox.Show(e.ToString());
+                //MessageBox.Show(e.ToString());
                 return null;
             }
         }
@@ -85,7 +85,7 @@ namespace CSIEmployeeMonitoringSystem.Services
             }
             catch
             {
-                MessageBox.Show("error");
+                //MessageBox.Show("error");
                 return null;
             }
 

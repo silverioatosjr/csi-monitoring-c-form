@@ -61,7 +61,7 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             Cursor = Cursors.WaitCursor;
             if (optInstructor.SelectedValue.ToString() == string.Empty)
             {
-                GetInstructors();
+                GetSchedules();
             }
             else
             {
@@ -149,7 +149,8 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             frmUploadSchedules = new frmUploadSchedules();
             if(frmUploadSchedules.ShowDialog() == DialogResult.OK)
             {
-                GetSchedules();
+                BtnSearch_Click(sender, e);
+                //GetSchedules();
             }
         }
 
@@ -158,7 +159,8 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             frmAddSchedule = new frmAddSchedule();
             if(frmAddSchedule.ShowDialog() == DialogResult.OK)
             {
-                GetSchedules();
+                BtnSearch_Click(sender, e);
+                //GetSchedules();
             }
         }
 
@@ -174,7 +176,8 @@ namespace CSIEmployeeMonitoringSystem.Forms.Schedules
             if (frmUpdateSchedule.ShowDialog() == DialogResult.OK)
             {
                 scheduleId = string.Empty;
-                GetSchedules();
+                BtnSearch_Click(sender, e);
+                //GetSchedules();
             }
         }
 
